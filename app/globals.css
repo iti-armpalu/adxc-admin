@@ -407,7 +407,7 @@
     --destructive-foreground: #ffffff;
 
     --border: var(--color-neutral-200);
-    --input: var(--color-neutral-200);
+    --input: #ffffff;
     --ring: var(--color-brand-300);
 
     --card: #ffffff;
@@ -424,12 +424,12 @@
     /* Sidebar */
     --sidebar: #ffffff;
     --sidebar-foreground: var(--color-neutral-700);
-    --sidebar-accent: var(--color-neutral-50);
+    --sidebar-accent: var(--color-brand-100);
     --sidebar-accent-foreground: var(--color-neutral-900);
     --sidebar-primary: var(--color-neutral-900);
     --sidebar-primary-foreground: var(--color-neutral-50);
     --sidebar-border: var(--color-neutral-200);
-    --sidebar-ring: var(--color-brand-300);
+    --sidebar-ring: var(--color-neutral-300);
 
     /* Unofficial ADXC tokens — use in custom components */
     --foreground-alt: var(--color-neutral-700);
@@ -445,7 +445,7 @@
     --primary-hover: var(--color-brand-600);
     --secondary-hover: var(--color-neutral-50);
     --outline: oklch(100% 0 0 / 0.10);
-    --outline-hover: oklch(0% 0 0 / 0.333);
+    --outline-hover: oklch(0% 0 0 / 0.033);
     --outline-active: oklch(0% 0 0 / 0.05);
 
     --accent-0: var(--color-neutral-50);
@@ -466,10 +466,10 @@
     --background: oklch(0% 0 0 / 1.00);
     --foreground: var(--color-neutral-50);
 
-    --primary: var(--color-brand-950);
-    --primary-foreground: var(--color-neutral-50);
+    --primary: var(--color-neutral-100);
+    --primary-foreground: var(--color-neutral-950);
 
-    --secondary: var(--color-neutral-600);
+    --secondary: var(--color-neutral-800);
     --secondary-foreground: var(--color-neutral-100);
 
     --accent: var(--color-neutral-900);
@@ -478,7 +478,7 @@
     --muted: var(--color-neutral-900);
     --muted-foreground: var(--color-neutral-300);
 
-    --destructive: #BE4042;
+    --destructive: #9E4042;
     --destructive-foreground: #ffffff;
 
     --border: var(--color-neutral-700);
@@ -500,7 +500,7 @@
     --sidebar-accent-foreground: var(--color-neutral-100);
     --sidebar-primary: var(--color-neutral-50);
     --sidebar-primary-foreground: var(--color-neutral-900);
-    --sidebar-border: var(--color-neutral-50);
+    --sidebar-border: var(--color-neutral-800);
     --sidebar-ring: var(--color-neutral-700);
 
     --foreground-alt: var(--color-neutral-300);
@@ -520,7 +520,7 @@
     --outline-active: oklch(100% 0 0 / 0.15);
 
     --accent-0: var(--color-neutral-950);
-    --accent-2: var(--color-neutral-300);
+    --accent-2: var(--color-neutral-800);
     --accent-3: var(--color-neutral-700);
 
     --border-0: var(--color-neutral-950);
@@ -529,7 +529,7 @@
     --border-4: var(--color-neutral-600);
     --border-5: var(--color-neutral-500);
 
-    --ring-error: #B02C2F;
+    --ring-error: #6D2E2F;
     --sidebar-muted: var(--color-neutral-500);
   }
 
