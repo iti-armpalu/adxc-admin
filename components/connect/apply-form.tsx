@@ -1,6 +1,6 @@
 "use client";
 
-// components/connect/apply-form.tsx — step 3, "Apply for early access". Presentational:
+// components/connect/apply-form.tsx — step 3, "Get early access". Presentational:
 // the caller owns the values, errors and submit (see ApplyStep in steps.tsx).
 
 import { Check, Loader2 } from "lucide-react";
@@ -114,10 +114,11 @@ export function ApplyForm({
 
     return (
         <>
-            {/* $500 offer: for Josh to review. Always "Selected teams get $500…", never "Get $500". */}
-            <ScreenHeader title="Apply for early access">
-                ADXC is open to a small group of teams while in beta. Selected teams get $500 in free research tokens to try
-                it.
+            {/* $500 offer: for Josh to review. */}
+            <ScreenHeader title="Get early access">
+                <span className="mb-1.5 block font-medium text-foreground">Get $500 free research tokens</span>
+                ADXC is currently open to select customers. Enter your details below for early access. Selected users get
+                free tokens.
             </ScreenHeader>
             <form
                 noValidate
@@ -127,29 +128,29 @@ export function ApplyForm({
                     onSubmit();
                 }}
             >
-                <p className="text-sm text-foreground-alt">Tell us a bit about you and we&apos;ll review your request.</p>
                 <div className="grid grid-cols-2 gap-3">
                     <TextField field="firstName" label="First name" autoComplete="given-name" value={form.firstName} errors={errors} onChange={(v) => set("firstName", v)} />
                     <TextField field="lastName" label="Last name" autoComplete="family-name" value={form.lastName} errors={errors} onChange={(v) => set("lastName", v)} />
                 </div>
                 <TextField field="company" label="Company" autoComplete="organization" value={form.company} errors={errors} onChange={(v) => set("company", v)} />
-                <TextField field="jobTitle" label="Job title" autoComplete="organization-title" value={form.jobTitle} errors={errors} onChange={(v) => set("jobTitle", v)} />
-
-                <div className="space-y-1.5">
-                    <Label htmlFor={fieldId("companySize")}>Company size</Label>
-                    <Select value={form.companySize} onValueChange={(v) => set("companySize", v as BetaApplication["companySize"])}>
-                        <SelectTrigger id={fieldId("companySize")} className="h-10 w-full rounded-xs border-border" {...invalidProps("companySize", errors)}>
-                            <SelectValue placeholder="Choose a size" />
-                        </SelectTrigger>
-                        <SelectContent>
-                            {COMPANY_SIZES.map((size) => (
-                                <SelectItem key={size} value={size}>
-                                    {size} employees
-                                </SelectItem>
-                            ))}
-                        </SelectContent>
-                    </Select>
-                    <FieldError field="companySize" errors={errors} />
+                <div className="grid grid-cols-2 items-start gap-3">
+                    <TextField field="jobTitle" label="Job title" autoComplete="organization-title" value={form.jobTitle} errors={errors} onChange={(v) => set("jobTitle", v)} />
+                    <div className="space-y-1.5">
+                        <Label htmlFor={fieldId("companySize")}>Company size</Label>
+                        <Select value={form.companySize} onValueChange={(v) => set("companySize", v as BetaApplication["companySize"])}>
+                            <SelectTrigger id={fieldId("companySize")} className="h-10 w-full rounded-xs border-border" {...invalidProps("companySize", errors)}>
+                                <SelectValue placeholder="Choose a size" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {COMPANY_SIZES.map((size) => (
+                                    <SelectItem key={size} value={size}>
+                                        {size} employees
+                                    </SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                        <FieldError field="companySize" errors={errors} />
+                    </div>
                 </div>
 
                 <fieldset className="space-y-2" {...invalidProps("useCases", errors)}>

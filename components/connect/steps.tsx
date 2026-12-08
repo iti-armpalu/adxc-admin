@@ -29,6 +29,7 @@ import {
     CodeScreen,
     EmailScreen,
     ErrorScreen,
+    SetupScreen,
     SigningInScreen,
     type AuthorizePhase,
     type CodeProblem,
@@ -208,6 +209,26 @@ export function SsoReturnStep() {
     return <SigningInScreen />;
 }
 
+// ── 2b. Set up your account ───────────────────────────────────────────────
+
+// TODO(rob): the organisation creation call his flow uses; and the decision on personal emails
+// (Gmail etc.) and on emails whose domain already belongs to a company on ADXC.
+export function SetupStep({ email }: { email: string }) {
+    const router = useRouter();
+    const [busy, setBusy] = useState(false);
+    return (
+        <SetupScreen
+            email={email}
+            busy={busy}
+            onDifferentEmail={async () => {
+                setBusy(true);
+                await startOver().catch(() => undefined);
+                router.replace(STEP.email);
+            }}
+        />
+    );
+}
+
 // ── 3. Apply ──────────────────────────────────────────────────────────────
 
 export function ApplyStep({ email }: { email: string }) {
@@ -236,8 +257,12 @@ export function ApplyStep({ email }: { email: string }) {
         if (Object.keys(found).length) return showErrors(found);
         setErrors({});
         setSubmitting(true);
-        await submitBetaApplication(form); // stub for now; see lib/connect
-        router.replace(STEP.applied);
+        try {
+            await submitBetaApplication(form); // the form isn't sent yet; see lib/connect
+            router.replace(STEP.applied);
+        } catch (err) {
+            router.replace(errorPath(reasonOf(err)));
+        }
     }
 
     return (

@@ -17,6 +17,8 @@ export type ConnectState = {
     sentAt?: number;
     /** Set only by the server once the email is verified (step 2 done). */
     status?: ConnectStatus;
+    /** New only: the early-access form was sent, so Allow opens. Set by /api/connect/applied. */
+    applied?: boolean;
 };
 
 export class ConnectConfigError extends Error {}

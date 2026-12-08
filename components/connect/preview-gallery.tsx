@@ -11,7 +11,7 @@ import { CONNECT_SSO_ENABLED } from "@/lib/connect";
 import { validateApplication } from "@/lib/connect/validate";
 import { ERROR_MESSAGES, type BetaApplication } from "@/lib/connect/types";
 import { ApplyForm } from "./apply-form";
-import { AppliedScreen, AuthorizeScreen, CodeScreen, EmailScreen, ErrorScreen, SigningInScreen } from "./screens";
+import { AppliedScreen, AuthorizeScreen, CodeScreen, EmailScreen, ErrorScreen, SetupScreen, SigningInScreen } from "./screens";
 import { PopupShell } from "./shell";
 
 const noop = () => {};
@@ -101,13 +101,15 @@ const ROWS: Row[] = [
     },
     {
         title: "New applicant",
-        note: "No ADXC account. The flow ends at “You're on the list”. Request early access creates a HubSpot contact and sends a Slack message to notify the team (not wired up yet: submitBetaApplication is a stub).",
+        note: "No ADXC account. Sets up an account, applies, and can finish connecting straight away. Request early access creates a HubSpot contact and sends a Slack message to notify the team (not wired up yet: submitBetaApplication is a stub).",
         path: true,
         screens: [
             { label: "1 · Email", node: email({}) },
             { label: "2 · Code", node: code({}) },
+            { label: "2b · Set up your account", node: <SetupScreen email={EMAIL} busy={false} onDifferentEmail={noop} /> },
             { label: "3 · Request early access", node: apply({ form: { ...emptyForm } }) },
             { label: "4 · You're on the list", node: <AppliedScreen email={EMAIL} variant="new" /> },
+            { label: "5 · Allow (not admitted)", node: allow({ status: "new" }) },
         ],
     },
     {

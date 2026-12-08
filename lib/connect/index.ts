@@ -131,10 +131,11 @@ export async function statusAfterSso(email: string | undefined) {
 
 // ── Step 3 ────────────────────────────────────────────────────────────────
 
-/** The beta form, once it has passed validation. Sends nothing yet; the screen moves on to "You're on the list". */
+/** The beta form, once it has passed validation. Marks the person as applied so Allow opens; the form itself isn't sent yet. */
 // TODO: wire up beta application submission (HubSpot setup lives in adxc-web)
 export async function submitBetaApplication(form: BetaApplication) {
     void form;
+    await call("/api/connect/applied");
 }
 
 // ── Step 5 ────────────────────────────────────────────────────────────────

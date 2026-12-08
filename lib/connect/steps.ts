@@ -6,6 +6,7 @@ export const STEP = {
     email: "/connect",
     verify: "/connect/verify",
     sso: "/connect/sso",
+    setup: "/connect/setup",
     apply: "/connect/apply",
     applied: "/connect/applied",
     authorize: "/connect/authorize",
@@ -14,9 +15,9 @@ export const STEP = {
 
 export const errorPath = (reason: ConnectErrorReason) => `${STEP.error}?reason=${reason}`;
 
-/** After the code is verified: new → Apply, pending → Still on the list, active → Allow. */
+/** After the code is verified: new → Set up your account, pending → Still on the list, active → Allow. */
 export function stepAfterVerify(status: ConnectStatus) {
-    if (status === "new") return STEP.apply;
+    if (status === "new") return STEP.setup;
     if (status === "pending") return STEP.applied;
     return STEP.authorize;
 }

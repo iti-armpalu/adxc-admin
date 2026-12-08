@@ -9,8 +9,8 @@ export async function POST() {
     const state = await readState();
     if (!state.status) return fail("session", 401);
 
-    // New applicants end at "You're on the list" and never reach Allow (see the step guard).
-    if (state.status !== "active" && state.status !== "pending") return fail("unknown", 403);
+    // New users only once they've applied (see the step guard).
+    if (state.status === "new" && !state.applied) return fail("unknown", 403);
 
     // TODO(rob): complete Miro's OAuth request with `authRequest` (client_id, redirect_uri, state,
     // code_challenge, scope) and the person's session, and return Miro's redirect URL carrying the

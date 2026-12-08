@@ -3,7 +3,7 @@
 // each one in every state with no-op actions.
 
 import Link from "next/link";
-import { ArrowLeftRight, Check, Clock, Loader2 } from "lucide-react";
+import { ArrowLeft, ArrowLeftRight, Check, Clock, Loader2 } from "lucide-react";
 import { CodeForm, type CodeProblem } from "@/components/auth/code-form";
 import { EmailForm, type EmailProblem } from "@/components/auth/email-form";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -51,7 +51,32 @@ export function CodeScreen({ email, ...props }: { email: string } & React.Compon
     );
 }
 
-// ── 4. You're on the list ─────────────────────────────────────────────────
+// ── 2b. Set up your account (no ADXC account yet) ─────────────────────────
+
+export function SetupScreen({ email, busy, onDifferentEmail }: { email: string; busy: boolean; onDifferentEmail: () => void }) {
+    return (
+        <>
+            <ScreenHeader title="Welcome to ADXC">
+                <span className="text-foreground">{email}</span>{" "}
+                doesn&apos;t have an ADXC account yet. Continue to set one up and apply for early access.
+            </ScreenHeader>
+            <Button asChild size="lg" className="h-10 w-full rounded-xs">
+                <Link href={STEP.apply}>Continue</Link>
+            </Button>
+            <Button
+                type="button"
+                variant="link"
+                className="mt-4 h-auto px-0 text-foreground-alt"
+                onClick={onDifferentEmail}
+                disabled={busy}
+            >
+                <ArrowLeft aria-hidden /> Use a different email
+            </Button>
+        </>
+    );
+}
+
+// ── 4. You're (still) on the list ─────────────────────────────────────────
 
 export function AppliedScreen({ email, variant }: { email: string; variant: "new" | "pending" }) {
     return (
@@ -59,26 +84,13 @@ export function AppliedScreen({ email, variant }: { email: string; variant: "new
             <div className="flex size-10 items-center justify-center rounded-full bg-brand-50 text-primary">
                 <Check className="size-5" aria-hidden />
             </div>
-            {variant === "new" ? (
-                // The flow ends here: a new applicant has no account to connect Miro to yet.
-                <ScreenHeader title="You're on the list">
-                    {/* $500 offer: for Josh to review. */}
-                    We&apos;ll email <span className="text-foreground">{email}</span>{" "}
-                    when your access is ready. If you&apos;re selected, your $500 in research tokens will be waiting in your
-                    account. Once you&apos;re approved, click Connect on ADXC in Miro again. You can close this window.
-                </ScreenHeader>
-            ) : (
-                <>
-                    <ScreenHeader title="You're still on the list">
-                        We&apos;ll email <span className="text-foreground">{email}</span>{" "}
-                        when your access is ready. Until you&apos;re approved, ADXC in Miro won&apos;t be able to run
-                        questions.
-                    </ScreenHeader>
-                    <Button asChild size="lg" className="h-10 w-full rounded-xs">
-                        <Link href={STEP.authorize}>Continue to Miro</Link>
-                    </Button>
-                </>
-            )}
+            <ScreenHeader title={variant === "new" ? "You're on the list" : "You're still on the list"}>
+                We&apos;ll email <span className="text-foreground">{email}</span>{" "}
+                when your access is ready. Finish connecting now, and ADXC will answer as soon as you&apos;re in.
+            </ScreenHeader>
+            <Button asChild size="lg" className="h-10 w-full rounded-xs">
+                <Link href={STEP.authorize}>Continue</Link>
+            </Button>
         </div>
     );
 }
@@ -100,6 +112,21 @@ function Marks() {
         </div>
     );
 }
+
+/** What Miro can do once allowed, in Rob's words. */
+const permissions = (email: string) => [
+    {
+        id: "allow-act",
+        title: "Act as you on ADXC",
+        items: [
+            "Ask research questions and see what each answer would cost",
+            "Buy answers, paid from your organisation's ADXC token balance",
+            "See your token balance and download the files of answers you have bought",
+        ],
+    },
+    { id: "allow-view", title: "View your account", items: ["Your profile and organisation", `Your email address (${email})`] },
+    { id: "allow-stay", title: "Stay connected", items: ["Stay signed in without re-authorising each hour"] },
+];
 
 export function AuthorizeScreen({
     email,
@@ -145,12 +172,20 @@ export function AuthorizeScreen({
                         </AlertDescription>
                     </Alert>
                 )}
-                <div className="space-y-1.5">
-                    <p className="text-foreground">Miro will be able to:</p>
-                    <ul className="list-disc space-y-1 pl-5 text-foreground-alt">
-                        <li>Ask ADXC questions on your behalf</li>
-                    </ul>
-                </div>
+                {permissions(email).map((section) => (
+                    <section key={section.id} className="space-y-1">
+                        <p id={section.id} className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                            {section.title}
+                        </p>
+                        <ul aria-labelledby={section.id} className="divide-y divide-border border-y text-foreground-alt">
+                            {section.items.map((item) => (
+                                <li key={item} className="py-2">
+                                    {item}
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+                ))}
                 <p className="text-muted-foreground">
                     After you allow access, you&apos;ll go back to Miro at <span className="text-foreground">{redirectHost}</span>.
                 </p>
@@ -162,7 +197,7 @@ export function AuthorizeScreen({
                             <Loader2 className="animate-spin" aria-hidden /> Allowing…
                         </>
                     ) : (
-                        "Allow"
+                        "Allow access"
                     )}
                 </Button>
                 <Button variant="outline" size="lg" className="h-10 w-full rounded-xs" onClick={onCancel} disabled={busy}>
