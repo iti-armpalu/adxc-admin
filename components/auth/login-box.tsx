@@ -9,12 +9,7 @@
 import { useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { AuthFlowType, B2BProducts, StytchB2B, shadcnTheme, useStytchMemberSession } from "@stytch/nextjs/b2b";
-import { SESSION_MINUTES } from "@/lib/auth/config";
-
-// SSO returns to `${origin}/login`, which Stytch must have on its allowed list (https only
-// in production). Rob has allowed only app.adxc.ai, so SSO is offered there and nowhere else
-// (not localhost, not the *.vercel.app address). Add an origin here once Rob allows it.
-const SSO_ORIGINS = ["https://app.adxc.ai"];
+import { SESSION_MINUTES, ssoReturnUrl } from "@/lib/auth/config";
 
 const baseConfig = {
     authFlowType: AuthFlowType.Discovery,
@@ -55,9 +50,8 @@ export function LoginBox({ next }: { next: string }) {
 
     // SSO must return to this site (app.adxc.ai, the Vercel URL or localhost), not Stytch's default.
     const config = useMemo(() => {
-        const origin = typeof window === "undefined" ? null : window.location.origin;
-        if (!origin || !SSO_ORIGINS.includes(origin)) return baseConfig; // email codes only
-        const returnTo = `${origin}/login`; // exactly https://app.adxc.ai/login
+        const returnTo = ssoReturnUrl(typeof window === "undefined" ? null : window.location.origin);
+        if (!returnTo) return baseConfig; // email codes only (see SSO_ORIGINS)
         return {
             ...baseConfig,
             products: [B2BProducts.emailOtp, B2BProducts.sso],

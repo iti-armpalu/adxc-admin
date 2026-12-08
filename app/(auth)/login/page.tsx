@@ -5,7 +5,8 @@
 
 import { LoginBox } from "@/components/auth/login-box";
 import { BrandGlow } from "@/components/brand-glow";
-import { safeNext } from "@/lib/auth/config";
+import { cookies } from "next/headers";
+import { CONNECT_SSO_COOKIE, safeNext } from "@/lib/auth/config";
 
 export const metadata = { title: "Sign in · ADXC" };
 
@@ -31,7 +32,11 @@ export default async function LoginPage({
     searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
     const params = await searchParams;
-    const next = safeNext(Array.isArray(params.next) ? params.next[0] : params.next);
+    const asked = Array.isArray(params.next) ? params.next[0] : params.next;
+    // SSO started from the Miro popup comes back here (the only return address Stytch allows),
+    // so send it on into the popup flow.
+    const fromConnect = !asked && (await cookies()).has(CONNECT_SSO_COOKIE);
+    const next = safeNext(fromConnect ? "/connect/sso" : asked);
 
     return (
         <main className="grid min-h-screen lg:grid-cols-2">
