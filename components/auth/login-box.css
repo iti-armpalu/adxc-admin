@@ -1,0 +1,111 @@
+/* components/auth/login-box.css — Stytch's sign-in screens inside the login page's sign-in box
+   (.adxc-signin), matching the POC's sign-in window (adxc-poc …/frontend/src/index.css).
+
+   The theme in login-box.tsx sets colours, radii and borders; this handles what it can't. These
+   rules reach Stytch's markup through its CSS-module class names (the stable part before the
+   hash), so a Stytch upgrade that renames a module quietly undoes them: check /login after one.
+   `.adxc-signin .adxc-signin-stytch` is there for weight: Stytch injects its styles after ours. */
+
+/* Our heading and label belong to the email step. Hidden while Stytch's code screen or
+   organisation picker is up, and back with "← Use a different email". If Stytch's markup
+   changes, they simply stay visible. */
+.adxc-signin:has(input[autocomplete="one-time-code"], [class*="OtpInput_module"], [class*="OrganizationRow_module_organizationRow"])
+  .adxc-signin-email-step {
+  display: none;
+}
+
+/* Stytch's own container padding, flattened into our card's. */
+.adxc-signin .adxc-signin-stytch [class*="MainContainer_module_container"] {
+  padding: 0;
+}
+
+/* Primary buttons (Continue): the border always matches the fill, so nothing seems to grow on hover. */
+.adxc-signin .adxc-signin-stytch [class*="Button_module_primary"] {
+  border-color: var(--st-primary);
+}
+
+.adxc-signin .adxc-signin-stytch [class*="Button_module_primary"]:not(:disabled):hover {
+  border-color: var(--st-primary-button-hover);
+}
+
+/* Code screen: six boxes stretched evenly across the card, a little taller. */
+.adxc-signin .adxc-signin-stytch [class*="OtpInput_module_inputContainer"],
+.adxc-signin .adxc-signin-stytch [class*="OtpInput_module_slotsContainer"] {
+  width: 100%;
+}
+
+.adxc-signin .adxc-signin-stytch [class*="OtpInput_module_slotsContainer"] {
+  gap: 0.5rem;
+}
+
+.adxc-signin .adxc-signin-stytch [class*="OtpInput_module_otpSlot"] {
+  flex: 1 1 0;
+  width: auto;
+  height: 3rem;
+  font-size: 1.125rem;
+}
+
+/* "← Use a different email" and "Resend code": quiet muted links on one row, Go back on the left.
+   Stytch draws them stacked (Resend first) as an outline and a ghost button. */
+.adxc-signin .adxc-signin-stytch [class*="Column_module_column"]:has(> [class*="Button_module_outline"]):has(> [class*="Button_module_ghost"]) {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.adxc-signin .adxc-signin-stytch [class*="Column_module_column"]:has(> [class*="Button_module_outline"]):has(> [class*="Button_module_ghost"])
+  > [class*="Button_module_button"] {
+  width: auto;
+  padding: 0.125rem 0;
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* "New code sent · Resend in 15s" while Resend waits: muted like the rest, not faded. */
+.adxc-signin .adxc-signin-stytch [class*="Column_module_column"]:has(> [class*="Button_module_outline"]):has(> [class*="Button_module_ghost"])
+  > [class*="Button_module_button"]:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.adxc-signin .adxc-signin-stytch [class*="Column_module_column"]:has(> [class*="Button_module_outline"]):has(> [class*="Button_module_ghost"])
+  > [class*="Button_module_button"]:not(:disabled):hover {
+  border-color: transparent;
+  background: none;
+  color: var(--primary);
+}
+
+/* Resend stacks "Resend code" and the hidden countdown in one box; right-aligned so it ends
+   flush with the code boxes. */
+.adxc-signin .adxc-signin-stytch [class*="Column_module_column"]:has(> [class*="Button_module_outline"]):has(> [class*="Button_module_ghost"])
+  [class*="VerticalTransition_module_container"] {
+  justify-items: end;
+}
+
+/* Text sizes: body 15px, helper lines (the code's expiry) 13px and muted. Errors keep the
+   theme's destructive red. */
+.adxc-signin .adxc-signin-stytch [class*="Typography_module_body"] {
+  font-size: 0.9375rem;
+}
+
+.adxc-signin .adxc-signin-stytch [class*="Typography_module_helper"] {
+  font-size: 0.8125rem;
+}
+
+.adxc-signin .adxc-signin-stytch [class*="Typography_module_helper"]:not([class*="Typography_module_destructive"]) {
+  color: var(--muted-foreground);
+}
+
+/* Code screen error: the six boxes' borders red, with a little room under the message. */
+.adxc-signin .adxc-signin-stytch [class*="Column_module_column"]:has([class*="Typography_module_destructive"]) [class*="OtpInput_module_otpSlot"] {
+  border-color: var(--destructive);
+}
+
+.adxc-signin .adxc-signin-stytch [aria-live]:has(> [class*="Typography_module_destructive"]) {
+  margin-bottom: 0.375rem;
+}
