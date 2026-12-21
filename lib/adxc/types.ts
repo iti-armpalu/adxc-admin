@@ -55,6 +55,9 @@ export type OrgMember = {
 export type OrgMemberList = { members: OrgMember[] };
 export type AddMemberRequest = { email: string; role?: Role };
 export type SetRoleRequest = { role: Role };
+/** GET and POST /v3/beta-requests/mine: where the signed-in person stands in the beta. */
+export type BetaStanding = { standing: "approved" | "requested" | "none" };
+
 /** GET /v3/org/{org_id}/members/not-admitted — invited, but not yet admitted to the closed beta. */
 export type NotAdmitted = { emails: string[] };
 

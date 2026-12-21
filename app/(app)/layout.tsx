@@ -6,8 +6,9 @@
 import { AppShell } from "@/components/shell/app-shell";
 import type { ShellData } from "@/components/shell/sidebar-content";
 import { AccessPending } from "@/components/auth/access-pending";
+import { EarlyAccess } from "@/components/auth/early-access";
 import { SessionRefresh } from "@/components/auth/session-refresh";
-import { AdxcApiError, getBalance, getCurrentOrg, getMemberMe, isAuthError } from "@/lib/adxc/client";
+import { AdxcApiError, getBalance, getCurrentOrg, getMemberMe, getStanding, isAuthError } from "@/lib/adxc/client";
 import { formatTokens } from "@/lib/adxc/format";
 
 async function loadShell(): Promise<ShellData> {
@@ -48,8 +49,12 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
     // Stale or missing pass: refresh it, then re-render.
     if (isAuthError(failure)) return <SessionRefresh />;
-    // Signed in with Stytch but not admitted to ADXC yet (closed beta).
+    // Signed in with Stytch but not let in: not signed up yet, waiting for approval, or refused
+    // for another reason (revoked, organisation closed…), where the API's own message says why.
     if (failure instanceof AdxcApiError && failure.status === 403) {
+        const standing = await getStanding();
+        if (standing === "none") return <EarlyAccess />;
+        if (standing === "requested") return <AccessPending waiting />;
         const d = failure.detail as { detail?: unknown } | string | undefined;
         const detail = typeof d === "string" ? d : typeof d?.detail === "string" ? d.detail : null;
         return <AccessPending detail={detail} />;

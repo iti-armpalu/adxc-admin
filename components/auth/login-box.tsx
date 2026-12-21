@@ -1,7 +1,7 @@
 "use client";
 
 // Stytch's sign-in box, set up the way Rob specified:
-//   Discovery flow · email code or SSO · sessions of SESSION_MINUTES · no "Create an organization".
+//   Discovery flow · email code or SSO · sessions of SESSION_MINUTES · no "Create an organization" button.
 // SSO sends people to their company's login (e.g. Google) and back to /login on this site,
 // where the box finishes signing them in. Rob must allow that address as an SSO redirect URL.
 // Themed with the ADXC design tokens. Once Stytch confirms a session, go to the panel.
@@ -17,6 +17,9 @@ const baseConfig = {
     products: [B2BProducts.emailOtp],
     sessionOptions: { sessionDurationMinutes: SESSION_MINUTES },
     disableCreateOrganization: true,
+    // An email with no organisation, invite or company to join gets its own, created at once: a new
+    // sign-up. The panel then shows the early access form (app/(app)/layout.tsx).
+    directCreateOrganizationForNoMembership: true,
     // Most people belong to one org: skip the picker for them.
     directLoginForSingleMembership: { status: true, ignoreInvites: false, ignoreJitProvisioning: false },
 };

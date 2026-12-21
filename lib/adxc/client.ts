@@ -18,6 +18,7 @@ import type {
     ApiKeyList,
     ApiKeyRecord,
     AskerList,
+    BetaStanding,
     Clarification,
     CreatedApiKey,
     HistoricalSearch,
@@ -111,12 +112,49 @@ const query = (orgId: string, realmId: string, queryId: string) =>
 
 export const listOrgs = () => get<OrgSummaryList>("/v3/orgs");
 
+// Stytch members this server has already seen inside the panel: they skip the standing check.
+const admitted = new Set<string>();
+
+/** The Stytch member id in the session JWT, unverified: only ever used to skip the check above. */
+async function sessionMemberId(): Promise<string | null> {
+    const jwt = (await cookies()).get(JWT_COOKIE)?.value;
+    if (!jwt) return null;
+    try {
+        return JSON.parse(Buffer.from(jwt.split(".")[1], "base64url").toString()).sub ?? null;
+    } catch {
+        return null;
+    }
+}
+
+/** Where the signed-in person stands in the beta; null if unknown (dev API key, or the check failed). */
+export const getStanding = cache(async (): Promise<BetaStanding["standing"] | null> => {
+    const id = await sessionMemberId();
+    if (!id) return null;
+    if (admitted.has(id)) return "approved";
+    try {
+        return (await get<BetaStanding>("/v3/beta-requests/mine")).standing;
+    } catch (err) {
+        if (!isAuthError(err)) console.error("Couldn't check beta standing:", err);
+        return null; // the next call decides
+    }
+});
+
+export const requestEarlyAccess = (details: Record<string, string>) =>
+    post<BetaStanding>("/v3/beta-requests/mine", { details });
+
 /**
  * The org this session acts in. A credential reaches exactly one org, so this is
  * the first (normally only) row. Cached per request.
+ *
+ * Someone who hasn't signed up yet is stopped before /v3/orgs: while automatic places are left,
+ * that call approves them and creates their organisation, and they'd never see the early access form.
+ * Here rather than in the layout, because Next renders the layout and the page in parallel.
  */
 export const getCurrentOrg = cache(async (): Promise<OrgSummary> => {
+    if ((await getStanding()) === "none") throw new AdxcApiError(403, "/v3/beta-requests/mine", "Not signed up yet.");
     const { orgs } = await listOrgs();
+    const id = await sessionMemberId();
+    if (id && orgs.length) admitted.add(id);
     if (!orgs.length) throw new AdxcApiError(403, "/v3/orgs", "This credential is not a member of any organisation.");
     return orgs[0];
 });
