@@ -86,7 +86,7 @@ export default async function QuestionsPage({
                                 <TableRow>
                                     <TableHead className="w-[40%]">Question</TableHead>
                                     <TableHead>Status</TableHead>
-                                    <TableHead>Realm</TableHead>
+                                    {/* Realms hidden for launch: Realm column. */}
                                     <TableHead>Asked by</TableHead>
                                     <TableHead className="text-right">Price</TableHead>
                                     <TableHead className="text-right">Asked</TableHead>
@@ -107,7 +107,6 @@ export default async function QuestionsPage({
                                         <TableCell>
                                             <StatusBadge outcome={q.outcome} paid={q.paid} />
                                         </TableCell>
-                                        <TableCell className="text-foreground-alt">{q.realm_name}</TableCell>
                                         <TableCell className="max-w-48 truncate text-foreground-alt">{q.asked_by}</TableCell>
                                         <TableCell className="text-right tabular-nums text-foreground-alt">
                                             {q.price ? formatTokens(q.price) : "—"}

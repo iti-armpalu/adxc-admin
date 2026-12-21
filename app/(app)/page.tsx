@@ -31,11 +31,11 @@ export default async function OverviewPage() {
     } catch (err) {
         return <ApiUnavailable error={err} />;
     }
-    const { org, balance, realms, history } = data;
+    // Realms hidden for launch: `realms` is still loaded, just not shown.
+    const { org, balance, history } = data;
 
     const recent = history.queries.slice(0, RECENT_COUNT);
     const mcpUrl = orgMcpUrl(org.slug);
-    const defaultRealm = realms.find((r) => r.is_default);
 
     return (
         <div className="animate-[adxc-fade_400ms_ease-out_both] motion-reduce:animate-none mx-auto max-w-5xl space-y-12 px-4 py-8 md:px-8">
@@ -44,10 +44,10 @@ export default async function OverviewPage() {
                 <p className="text-sm text-muted-foreground">Your account at a glance.</p>
             </header>
 
-            <section className="grid gap-4 sm:grid-cols-3" aria-label="Summary">
+            {/* Realms hidden for launch: the "Realms" stat was the third column. */}
+            <section className="grid gap-4 sm:grid-cols-2" aria-label="Summary">
                 <Stat label="Credits" value={formatTokens(balance.balance)} note="Charged only when an answer is bought." />
                 <Stat label="Questions asked" value={history.total.toLocaleString("en-GB")} />
-                <Stat label="Realms" value={realms.length.toLocaleString("en-GB")} />
             </section>
 
             <section className="space-y-3">
@@ -66,14 +66,7 @@ export default async function OverviewPage() {
                         // TODO: wire up — org has no slug, so the address can't be built. Ask Rob.
                         <p className="text-sm text-muted-foreground">Your connect address isn&apos;t available yet.</p>
                     )}
-                    <p className="text-sm text-foreground-alt">
-                        Questions asked here go to {defaultRealm ? <span className="font-semibold text-foreground">{defaultRealm.name}</span> : "your default realm"}.
-                        To keep work for different clients apart, give each one its own realm and address on{" "}
-                        <Link href="/realms" className="text-primary underline-offset-4 hover:underline">
-                            Realms
-                        </Link>
-                        .
-                    </p>
+                    {/* Realms hidden for launch: the default-realm sentence and link to /realms went here. */}
                 </div>
             </section>
 

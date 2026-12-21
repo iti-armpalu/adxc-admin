@@ -33,6 +33,8 @@ const presentation = {
         shadow: "none",
         background: "var(--card)",
         foreground: "var(--card-foreground)",
+        // --input is white (it's the input fill in Figma), so borders use --border.
+        input: "var(--border)",
     },
     options: { hideHeaderText: true },
 };

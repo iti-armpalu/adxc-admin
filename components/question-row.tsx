@@ -18,7 +18,8 @@ export function QuestionRow({ q }: { q: OrgQueryListItem }) {
                     <StatusBadge outcome={q.outcome} paid={q.paid} />
                 </div>
                 <p className="text-xs text-muted-foreground">
-                    {q.realm_name} · {q.asked_by} · {formatRelative(q.asked_at)}
+                    {/* Realms hidden for launch: was `{q.realm_name} · ` before the asker. */}
+                    {q.asked_by} · {formatRelative(q.asked_at)}
                     {q.price ? ` · ${formatTokens(q.price)} credits` : ""}
                 </p>
             </Link>

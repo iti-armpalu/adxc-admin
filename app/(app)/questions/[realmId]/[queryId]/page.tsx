@@ -95,7 +95,8 @@ export default async function QuestionDetailPage({
         if (err instanceof AdxcApiError && err.status === 404) notFound();
         return <LoadError error={err} />;
     }
-    const { query: q, listRow, realmName, clarifications, artifacts } = data;
+    // Realms hidden for launch: `realmName` is still loaded, just not shown.
+    const { query: q, listRow, clarifications, artifacts } = data;
     const paid = Boolean(q.answer);
     const suppliers = q.suppliers ?? [];
     const messages = q.messages ?? [];
@@ -134,7 +135,6 @@ export default async function QuestionDetailPage({
                         {/* On large screens these facts live in the side column. */}
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground lg:hidden">
                             <StatusBadge outcome={q.outcome} paid={paid} />
-                            {realmName && <span>{realmName}</span>}
                             {askedAt && <span>Asked {formatRelative(askedAt)}</span>}
                             {askedBy && <span className="break-all">by {askedBy}</span>}
                             {q.price && <span>{formatTokens(q.price)} credits</span>}
@@ -233,7 +233,7 @@ export default async function QuestionDetailPage({
                                 <span className="break-all">{askedBy}</span>
                             </Fact>
                         )}
-                        {realmName && <Fact label="Realm">{realmName}</Fact>}
+                        {/* Realms hidden for launch: Realm fact. */}
                         {q.price && <Fact label={paid ? "Cost" : "Price"}>{formatTokens(q.price)} credits</Fact>}
                         {contributors.length > 0 && (
                             <Fact label="Answered by">{contributors.map((s) => s.display_name).join(", ")}</Fact>

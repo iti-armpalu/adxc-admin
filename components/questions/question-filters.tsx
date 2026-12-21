@@ -73,19 +73,7 @@ export function QuestionFiltersBar({
             <KeywordSearch key={filters.q ?? ""} initial={filters.q ?? ""} onSearch={(q) => apply({ q: q || null })} />
 
             <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-                <Select value={filters.realm ?? ALL} onValueChange={(v) => apply({ realm: v === ALL ? null : v })}>
-                    <SelectTrigger className={triggerClass} aria-label="Realm">
-                        <SelectValue placeholder="All realms" />
-                    </SelectTrigger>
-                    <SelectContent className={menuClass} position="popper">
-                        <SelectItem value={ALL}>All realms</SelectItem>
-                        {realms.map((p) => (
-                            <SelectItem key={p.value} value={p.value}>
-                                {p.label}
-                            </SelectItem>
-                        ))}
-                    </SelectContent>
-                </Select>
+                {/* Realms hidden for launch: the realm Select went here (the ?realm= param still works). */}
 
                 <Select value={filters.asker ?? ALL} onValueChange={(v) => apply({ asker: v === ALL ? null : v })}>
                     <SelectTrigger className={triggerClass} aria-label="Asked by">
