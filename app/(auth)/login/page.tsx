@@ -114,7 +114,7 @@ export default async function LoginPage({
                                     href="https://adxc.ai/legal/terms"
                                     target="_blank"
                                     rel="noopener"
-                                    className="underline-offset-2 hover:underline"
+                                    className="underline underline-offset-2 hover:text-foreground"
                                 >
                                     Terms
                                 </a>{" "}
@@ -123,7 +123,7 @@ export default async function LoginPage({
                                     href="https://adxc.ai/legal/privacy"
                                     target="_blank"
                                     rel="noopener"
-                                    className="underline-offset-2 hover:underline"
+                                    className="underline underline-offset-2 hover:text-foreground"
                                 >
                                     Privacy Notice
                                 </a>
