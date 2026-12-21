@@ -14,6 +14,12 @@
   display: none;
 }
 
+/* SSO email screen: Stytch's "Enter your email to continue" repeats our heading, and hideHeaderText
+   doesn't cover it. Only a header right above an email form, so later SSO screens keep theirs. */
+.adxc-signin .adxc-signin-stytch [class*="Typography_module_header"]:has(+ form input[type="email"]) {
+  display: none;
+}
+
 /* Stytch's own container padding, flattened into our card's. */
 .adxc-signin .adxc-signin-stytch [class*="MainContainer_module_container"] {
   padding: 0;
