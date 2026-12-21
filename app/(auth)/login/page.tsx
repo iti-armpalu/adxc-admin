@@ -86,12 +86,25 @@ export default async function LoginPage({
                     <div className="flex size-12 items-center justify-center bg-brand-700 lg:hidden">
                         <Logo className="w-7" />
                     </div>
-                    <header className="space-y-1">
-                        <h1 className="text-h3">Sign in</h1>
-                        <p className="text-sm text-muted-foreground">Sign in with your work email.</p>
-                    </header>
                     <div className="space-y-3">
-                        <div className="border bg-card">
+                        {/* The sign-in box, styled like the POC's sign-in window (login-box.css). Our
+                            heading and label show on the email step only: the CSS hides them once
+                            Stytch's code screen or organisation picker is up. */}
+                        <div className="adxc-signin rounded-xl border bg-card p-6 text-sm">
+                            <header className="adxc-signin-email-step mb-6 space-y-1.5">
+                                <h1 className="text-h3">Sign in to ADXC</h1>
+                                <p className="text-muted-foreground">
+                                    Enter your work email and we&apos;ll send you a sign-in code.
+                                </p>
+                            </header>
+                            {/* Stytch keeps its own email label for screen readers only; this is the
+                                visible one, hidden from screen readers so it isn't read twice. */}
+                            <span
+                                className="adxc-signin-email-step mb-1.5 block font-medium leading-none text-foreground"
+                                aria-hidden
+                            >
+                                Work email
+                            </span>
                             <LoginBox next={next} />
                         </div>
                         <p className="text-center text-xs text-muted-foreground">
