@@ -130,9 +130,6 @@ export default async function LoginPage({
                                 .
                             </p>
                         </div>
-                        <p className="text-center text-xs text-muted-foreground">
-                            Need access? Contact your ADXC account manager.
-                        </p>
                     </div>
                 </div>
             </section>

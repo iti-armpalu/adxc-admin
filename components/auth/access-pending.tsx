@@ -1,20 +1,26 @@
 "use client";
 
-// Signed in with Stytch, but the ADXC API refused this organisation (403). Causes we've
-// seen: an address not yet admitted to the closed beta, a Stytch organisation with no
-// ADXC organisation behind it, or an email auto-joined to an org by its domain.
-// The API's own message says which, so it leads. The action depends on whether the
-// person has another organisation to try.
+// Signed in with Stytch, but the ADXC API refused this organisation (403). Two cases:
+//   waiting: they've asked for early access and aren't approved yet (PENDING below).
+//   otherwise: revoked, organisation closed, address already on another account… The API's own
+//   message says which, so it leads.
+// The action depends on whether the person has another organisation to try.
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useStytchB2BClient, useStytchMember, useStytchOrganization } from "@stytch/nextjs/b2b";
+import { PopupShell, ScreenHeader } from "@/components/connect/shell";
 import { Button } from "@/components/ui/button";
+
+const PENDING = {
+    title: "We're preparing your account",
+    text: "We'll be in touch when your account is ready.",
+};
 
 const FALLBACK =
     "Your account doesn't have access to ADXC yet. ADXC is in closed beta, so new addresses need to be admitted. Ask your ADXC contact or your organisation's admin.";
 
-export function AccessPending({ detail }: { detail?: string | null }) {
+export function AccessPending({ waiting = false, detail }: { waiting?: boolean; detail?: string | null }) {
     const stytch = useStytchB2BClient();
     const { member } = useStytchMember();
     const { organization } = useStytchOrganization();
@@ -49,10 +55,14 @@ export function AccessPending({ detail }: { detail?: string | null }) {
 
     const other = hasOtherOrgs === true;
 
+    const refusedTitle = other ? "You can't use this organisation yet" : "You don't have access to ADXC yet";
+
     return (
-        <main className="flex min-h-screen items-center justify-center px-4">
-            <div className="max-w-md space-y-4 border bg-card p-6">
-                <h1 className="text-h4">{other ? "You can't use this organisation yet" : "You don't have access to ADXC yet"}</h1>
+        <PopupShell className="min-h-screen">
+            <ScreenHeader title={waiting ? PENDING.title : refusedTitle}>
+                {waiting ? PENDING.text : detail || FALLBACK}
+            </ScreenHeader>
+            <div className="space-y-4">
                 {(member || organization) && (
                     <p className="text-xs text-muted-foreground">
                         Signed in as <span className="text-foreground">{member?.email_address ?? "—"}</span>
@@ -63,18 +73,17 @@ export function AccessPending({ detail }: { detail?: string | null }) {
                         )}
                     </p>
                 )}
-                <p className="text-sm text-foreground-alt">{detail || FALLBACK}</p>
-                {hasOtherOrgs !== null && (
+                {!waiting && hasOtherOrgs !== null && (
                     <p className="text-xs text-muted-foreground">
                         {other
                             ? "You belong to another organisation. Choose it instead."
                             : "If you have another work email with access, sign in with that instead."}
                     </p>
                 )}
-                <Button className="rounded-xs" onClick={leave} disabled={pending || hasOtherOrgs === null}>
+                <Button variant={waiting ? "outline" : "default"} className="rounded-xs" onClick={leave} disabled={pending || hasOtherOrgs === null}>
                     {pending ? "One moment…" : other ? "Choose another organisation" : "Use a different email"}
                 </Button>
             </div>
-        </main>
+        </PopupShell>
     );
 }
