@@ -82,7 +82,7 @@ export default async function LoginPage({
 
             {/* Form */}
             <section className="flex items-center justify-center px-4 py-12">
-                <div className="w-full max-w-sm space-y-8">
+                <div className="w-full max-w-[480px] space-y-8">
                     <div className="flex size-12 items-center justify-center bg-brand-700 lg:hidden">
                         <Logo className="w-7" />
                     </div>
@@ -106,6 +106,29 @@ export default async function LoginPage({
                                 Work email
                             </span>
                             <LoginBox next={next} />
+                            {/* Terms line, as in the sign-in window: email step only, links open in a new tab
+                                so the sign-in in progress stays put. */}
+                            <p className="adxc-signin-email-step mt-4 text-[0.8125rem] leading-[1.4] text-muted-foreground">
+                                By continuing, you agree to ADXC&apos;s{" "}
+                                <a
+                                    href="https://adxc.ai/legal/terms"
+                                    target="_blank"
+                                    rel="noopener"
+                                    className="underline-offset-2 hover:underline"
+                                >
+                                    Terms
+                                </a>{" "}
+                                and{" "}
+                                <a
+                                    href="https://adxc.ai/legal/privacy"
+                                    target="_blank"
+                                    rel="noopener"
+                                    className="underline-offset-2 hover:underline"
+                                >
+                                    Privacy Notice
+                                </a>
+                                .
+                            </p>
                         </div>
                         <p className="text-center text-xs text-muted-foreground">
                             Need access? Contact your ADXC account manager.
