@@ -55,7 +55,7 @@ export function EarlyAccess() {
                         <Form email={member.email_address} name={member.name} />
                         {/* /login sends anyone with a session straight back here, so this is the way out. */}
                         <p className="mt-4 text-xs text-muted-foreground">
-                            Signed in as <span className="text-foreground">{member.email_address}</span> ·{" "}
+                            Creating an account for <span className="text-foreground">{member.email_address}</span> · Not you?{" "}
                             <button
                                 type="button"
                                 onClick={leave}
