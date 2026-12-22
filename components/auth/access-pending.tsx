@@ -21,12 +21,29 @@ const PENDING = {
 const FALLBACK =
     "Your account doesn't have access to ADXC yet. ADXC is in closed beta, so new addresses need to be admitted. Ask your ADXC contact or your organisation's admin.";
 
+/** Ends this session, back to sign-in: the org list, or a fresh email. */
+export function useLeave() {
+    const stytch = useStytchB2BClient();
+    const router = useRouter();
+    const [pending, setPending] = useState(false);
+
+    async function leave() {
+        setPending(true);
+        try {
+            await stytch.session.revoke();
+        } finally {
+            router.replace("/login");
+        }
+    }
+
+    return { leave, pending };
+}
+
 export function AccessPending({ waiting = false, detail }: { waiting?: boolean; detail?: string | null }) {
     const stytch = useStytchB2BClient();
     const { member } = useStytchMember();
     const { organization } = useStytchOrganization();
-    const router = useRouter();
-    const [pending, setPending] = useState(false);
+    const { leave, pending } = useLeave();
     // null while checking; true if the person belongs to more than this one organisation.
     const [hasOtherOrgs, setHasOtherOrgs] = useState<boolean | null>(null);
 
@@ -43,16 +60,6 @@ export function AccessPending({ waiting = false, detail }: { waiting?: boolean; 
             cancelled = true;
         };
     }, [stytch]);
-
-    // Ends this session, back to sign-in: the org list, or a fresh email.
-    async function leave() {
-        setPending(true);
-        try {
-            await stytch.session.revoke();
-        } finally {
-            router.replace("/login");
-        }
-    }
 
     const other = hasOtherOrgs === true;
 
