@@ -9,7 +9,8 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useStytchB2BClient, useStytchMember, useStytchOrganization } from "@stytch/nextjs/b2b";
-import { PopupShell, ScreenHeader } from "@/components/connect/shell";
+import { AuthCard, AuthShell } from "@/components/auth/auth-shell";
+import { ScreenHeader } from "@/components/connect/shell";
 import { Button } from "@/components/ui/button";
 
 const PENDING = {
@@ -58,32 +59,34 @@ export function AccessPending({ waiting = false, detail }: { waiting?: boolean; 
     const refusedTitle = other ? "You can't use this organisation yet" : "You don't have access to ADXC yet";
 
     return (
-        <PopupShell className="min-h-screen">
-            <ScreenHeader title={waiting ? PENDING.title : refusedTitle}>
-                {waiting ? PENDING.text : detail || FALLBACK}
-            </ScreenHeader>
-            <div className="space-y-4">
-                {(member || organization) && (
-                    <p className="text-xs text-muted-foreground">
-                        Signed in as <span className="text-foreground">{member?.email_address ?? "—"}</span>
-                        {organization && (
-                            <>
-                                {" "}in <span className="text-foreground">{organization.organization_name}</span>
-                            </>
-                        )}
-                    </p>
-                )}
-                {!waiting && hasOtherOrgs !== null && (
-                    <p className="text-xs text-muted-foreground">
-                        {other
-                            ? "You belong to another organisation. Choose it instead."
-                            : "If you have another work email with access, sign in with that instead."}
-                    </p>
-                )}
-                <Button variant={waiting ? "outline" : "default"} className="rounded-xs" onClick={leave} disabled={pending || hasOtherOrgs === null}>
-                    {pending ? "One moment…" : other ? "Choose another organisation" : "Use a different email"}
-                </Button>
-            </div>
-        </PopupShell>
+        <AuthShell>
+            <AuthCard>
+                <ScreenHeader title={waiting ? PENDING.title : refusedTitle}>
+                    {waiting ? PENDING.text : detail || FALLBACK}
+                </ScreenHeader>
+                <div className="space-y-4">
+                    {(member || organization) && (
+                        <p className="text-xs text-muted-foreground">
+                            Signed in as <span className="text-foreground">{member?.email_address ?? "—"}</span>
+                            {organization && (
+                                <>
+                                    {" "}in <span className="text-foreground">{organization.organization_name}</span>
+                                </>
+                            )}
+                        </p>
+                    )}
+                    {!waiting && hasOtherOrgs !== null && (
+                        <p className="text-xs text-muted-foreground">
+                            {other
+                                ? "You belong to another organisation. Choose it instead."
+                                : "If you have another work email with access, sign in with that instead."}
+                        </p>
+                    )}
+                    <Button variant={waiting ? "outline" : "default"} className="rounded-xs" onClick={leave} disabled={pending || hasOtherOrgs === null}>
+                        {pending ? "One moment…" : other ? "Choose another organisation" : "Use a different email"}
+                    </Button>
+                </div>
+            </AuthCard>
+        </AuthShell>
     );
 }
