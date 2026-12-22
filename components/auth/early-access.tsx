@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useStytchB2BClient, useStytchMember } from "@stytch/nextjs/b2b";
 import { submitEarlyAccess } from "@/app/(app)/actions";
+import { useLeave } from "@/components/auth/access-pending";
 import { AuthCard, AuthShell } from "@/components/auth/auth-shell";
 import { ScreenHeader } from "@/components/connect/shell";
 import { Button } from "@/components/ui/button";
@@ -37,18 +38,34 @@ export function EarlyAccess() {
     const stytch = useStytchB2BClient();
     const router = useRouter();
     const { member, isInitialized } = useStytchMember();
+    const { leave, pending } = useLeave();
 
     // No member yet: usually Stytch is still confirming the session, so ask before sending anyone to
     // sign in. Leaving at once would bounce through /login and wipe the form.
+    // Not while signing out (pending): that also clears the member, and asking could undo it.
     useEffect(() => {
-        if (isInitialized && !member) stytch.session.authenticate().catch(() => router.replace("/login"));
-    }, [isInitialized, member, router, stytch]);
+        if (isInitialized && !member && !pending) stytch.session.authenticate().catch(() => router.replace("/login"));
+    }, [isInitialized, member, pending, router, stytch]);
 
     return (
         <AuthShell>
             <AuthCard>
                 {member ? (
-                    <Form email={member.email_address} name={member.name} />
+                    <>
+                        <Form email={member.email_address} name={member.name} />
+                        {/* /login sends anyone with a session straight back here, so this is the way out. */}
+                        <p className="mt-4 text-xs text-muted-foreground">
+                            Signed in as <span className="text-foreground">{member.email_address}</span> ·{" "}
+                            <button
+                                type="button"
+                                onClick={leave}
+                                disabled={pending}
+                                className="underline underline-offset-2 hover:text-foreground"
+                            >
+                                {pending ? "One moment…" : "Use a different email"}
+                            </button>
+                        </p>
+                    </>
                 ) : (
                     <p className="text-sm text-muted-foreground" role="status">
                         One moment…
