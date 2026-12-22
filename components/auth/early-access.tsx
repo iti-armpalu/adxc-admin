@@ -8,7 +8,8 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useStytchB2BClient, useStytchMember } from "@stytch/nextjs/b2b";
 import { submitEarlyAccess } from "@/app/(app)/actions";
-import { PopupShell, ScreenHeader } from "@/components/connect/shell";
+import { AuthCard, AuthShell } from "@/components/auth/auth-shell";
+import { ScreenHeader } from "@/components/connect/shell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -44,15 +45,17 @@ export function EarlyAccess() {
     }, [isInitialized, member, router, stytch]);
 
     return (
-        <PopupShell className="min-h-screen">
-            {member ? (
-                <Form email={member.email_address} name={member.name} />
-            ) : (
-                <p className="text-sm text-muted-foreground" role="status">
-                    One moment…
-                </p>
-            )}
-        </PopupShell>
+        <AuthShell>
+            <AuthCard>
+                {member ? (
+                    <Form email={member.email_address} name={member.name} />
+                ) : (
+                    <p className="text-sm text-muted-foreground" role="status">
+                        One moment…
+                    </p>
+                )}
+            </AuthCard>
+        </AuthShell>
     );
 }
 
